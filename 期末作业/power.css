@@ -1,0 +1,14 @@
+section{
+    width:200px;
+    height:250px;
+    border:1px solid #000;
+}
+ section ul {
+    list-style:none;
+ }
+ section ul li {
+    font-size: 30px;
+ }
+ section ul li:first-child {
+    color:red;
+ }

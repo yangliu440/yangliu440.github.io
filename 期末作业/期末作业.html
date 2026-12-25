@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>王者荣耀</title>
+    <style> 
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #1d1f27;
+            color: #e5e7eb;
+            font-family: sans-serif;
+            line-height: 1.7;
+        }
+         .box-wrap{
+                display:flex;
+                justify-content:space-between;/*左右分开*/
+                width:100%;
+                }
+            
+          .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            
+            margin:0;
+            padding: 0;
+        }
+        .nav a {
+            color: #e5e7eb;
+            font-size: 25px;
+            text-decoration: none;
+        }
+        .nav a:hover,
+        .nav a.hoo {
+            color: #fbbf24;
+        }
+            .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .4);
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .arrow:hover {
+            background: rgba(0, 0, 0, .7);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fbbf24;
+            text-align: center;
+        }
+        
+        section {
+            margin-top: 32px;
+        }
+        h2 {
+            color: #fbbf24;
+        }
+        .intro p {
+            margin: 8px 0;
+        }
+        .slideshow {
+            position: relative;
+            width: 90%;
+            max-width: 100%;
+            max-width:100%;
+            margin:28px 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        }
+        .part-wrap{
+            display:flex;
+            justify-content: space-between;
+            width:100%;
+            gap:20px;
+        }
+        .part-wrap .box{
+            flex:1;/*两个盒子平分宽度*/
+        }
+        .slides {
+            position: relative;
+            height: 360px;
+        }
+        .slides img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .6s ease;
+        }
+        .slides img.active {
+            opacity: 1;
+        }
+       
+        .prev { left: 12px; }
+        .next { right: 12px; }
+        .dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .5);
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #fff;
+            transform: scale(1.3);
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .gallery img {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 16px;
+        }
+        .card {
+            background: #252834;
+            padding: 16px;
+            border-radius: 10px;
+        }
+        .card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .title-list{
+          font-size:24px;
+          color:#fbbf24;
+          display:flex;
+        gap:40px;  /*文字中间的间距*/
+        }
+        .text-style {
+  font-size: 20px;       /*字号大小*/
+  color: #fff;           /*文字颜色，#fff白色*/
+  font-weight: bold;     /*bold加粗，normal不加粗*/
+  line-height: 1.6;      /*行间距*/
+}      
+
+
+ .swiper{
+    width:100%;
+    position:relative;
+ }
+ /* css图片 */
+ .active{
+   .slideshow {
+  width: 150%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+.slides {
+  width: 300%; /* 3张图，3×100% */
+  height: 100%;
+  display: flex;
+  animation: move 9s infinite linear;
+}
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 动画：9秒一轮，3秒一张 */
+@keyframes move {
+  0% {
+    transform: translateX(0);
+  }
+  33% {
+    transform: translateX(-100%);
+  }
+  66% {
+    transform: translateX(-200%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+ }
+ </style >
+</head>
+<body>
+    <div class="main" id="top">
+        <div class="top">
+            <div class="logo">王者荣耀</div>
+            <nav class="nav">
+                <ul>
+                    <li><a class="hoo" href="#top">首页</a></li>
+                    <a href="https://baike.baidu.com/item/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80/18752941#5、 title=王者介绍 target=_blank">王者介绍</a >
+                    <a href="https://kpl.qq.com/#/" title="比赛" target="_blank">比赛</a>
+                    <a href="https://pvp.qq.com/ingame/entrance/fenlu/index.html" title="游戏地图" target="_blank">游戏地图</a>
+                    <li><a href="comment.html">评论专区</a></li>
+                </ul>
+            </nav>
+               
+               <!-- 轮播外层盒子，这个盒子不要写宽高！ -->
+            <div class="slideshow">
+            <div class="slides" id="slides">
+             <img src="./img1.png" class="img1">
+             <img src="./img2.jpg"  class="img2">
+             <img src="./img3.jpg" class="img3">
+            </div>
+  
+            <button class="arrow prev" id="prev">‹</button>
+            <button class="arrow next" id="next">›</button>
+            <div class="dots" id="dots"></div>
+        </div>
+</div>
+             <div class="character-wrap">
+             <h2>经典人物</h2>
+            <div class="gallery">
+             <div class="item">
+                <img src="./下1.jpg" alt="英雄1"> 
+                <p>鲁班七号</p>
+                </div>
+                 <div class="item">
+                <img src="./下2.jpg" alt="英雄2">
+                <p>王昭君</p>
+                 </div>
+                <div class="item">
+                 <img src="banner5.jpg" alt="英雄3">
+                 <p>貂蝉</p>
+                </div>
+                <div class="item">
+                <img src="banner6.jpg" alt="英雄4">
+                <p>虞姬</p>
+                </div>
+                <div class="item">
+                <img src="banner7.jpg" alt="英雄5">
+                <p>赵云</p>
+                </div>
+                <div class="item">
+                <img src="banner8.jpg" alt="英雄6">
+                <p>孙悟空</p>
+                </div>
+                <div class="item">
+                <img src="banner9.jpg" alt="英雄7">
+                <p>诸葛亮</p>
+                </div>
+                 <div class="item">
+                 <img src="banner10.jpg" alt="英雄8">
+                 <p>孙尚香</p>
+                 </div>
+                <div class="item">
+                <img src="banner11.jpg" alt="英雄9">
+                <p>花木兰</p>
+                </div>
+                <div class="item">
+                 <img src="banner12.jpg" alt="英雄10">
+                 <p>澜</p>
+                </div>
+                <div class="item">
+                <img src="banner13.jpg" alt="英雄11">
+                <p>伽罗</p>
+                </div>
+                 <div class="item">
+                 <img src="banner14.jpg" alt="英雄12">
+                 <p>云缨</p>
+                 </div>
+                <div class="item">
+                 <img src="banner15.jpg" alt="英雄13">
+                 <p>孙策</p>
+                </div>
+                <div class="item">
+                  <img src="banner16.jpg" alt="英雄14">
+                  <p>西施</p>
+                </div>
+                <div class="item">
+                  <img src="banner17.jpg" alt="英雄15">
+                  <p>妲己</p>
+                </div>
+                <div class="item">
+                 <img src="dasim.png" alt="英雄16">
+                 <p>大司命</p>
+                </div>
+                 <div class="item">
+                 <img src="OIP-C.webp" alt="英雄17">
+                 <p>小乔</p>
+                 </div>
+                 <div class="item">
+                 <img src="17375492946996.webp" width="100px" alt="英雄18"> 
+                 <p>司空震</p>
+                 </div>
+        </section>
+           <ul>
+               <li>角色设定</li>
+               <p style="color:blue">游戏正式服已经出了九十四位英雄,不定期会推出新的英雄,不同的英雄拥有不同的属性和技能。</p>
+               <li>物品道具</li>
+               <p style="color:blue">物理攻击、法术攻击、防御装备、移动装备和打野装备。铭文碎片、英雄碎片、皮肤碎片。每局对战最多可以购买6件武器装备。</p>
+               <li>对战系统 · 排位赛</li>
+               <p style="color:blue">玩家通过体验排位竞技模式，可以获得排位数值，排位段位以及对应使用英雄的熟练度获得不同战区从青铜，白银等不同称号，问鼎排位赛荣耀王者。</p>
+        </section>
+             
+                 
+            
+
+    <script>
+        const images = document.querySelectorAll('#slides img');
+        const dotsBox = document.getElementById('dots');
+        let index = 0;
+        let timer;
+
+        images.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goTo(i));
+            dotsBox.appendChild(dot);
+        });
+        const dots = document.querySelectorAll('.dot');
+
+        function show(i) {
+            images[index].classList.remove('active');
+            dots[index].classList.remove('active');
+            index = (i + images.length) % images.length;
+            images[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function goTo(i) {
+            show(i);
+            reset();
+        }
+
+        function reset() {
+            clearInterval(timer);
+            timer = setInterval(() => show(index + 1), 2000);
+        }
+
+        document.getElementById('prev').addEventListener('click', () => goTo(index - 1));
+        document.getElementById('next').addEventListener('click', () => goTo(index + 1));
+
+        reset();
+    </script>
+</body>
+</html>
